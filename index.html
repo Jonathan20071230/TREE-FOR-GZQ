@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<!-- Personalized build for gzq. Based on the MIT-licensed AshLune/Christmas_Trees template. -->
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#070b18" />
+    <meta name="description" content="和 gzq 已经 54 天。希望 gzq 快乐，不止圣诞一天。" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="献给 gzq 的圣诞树" />
+    <meta property="og:description" content="和 gzq 已经 54 天。希望 gzq 快乐，不止圣诞一天。" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="献给 gzq 的圣诞树" />
+    <meta name="format-detection" content="telephone=no" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23070b18'/%3E%3Cpath d='M32 8l7 15h-4l6 13h-4l6 13H21l6-13h-4l6-13h-4z' fill='%23ffd98a'/%3E%3Crect x='29' y='49' width='6' height='7' rx='2' fill='%23ff5964'/%3E%3C/svg%3E"
+    />
+    <title>献给 gzq 的圣诞树</title>
+    <!-- Tailwind CSS is bundled locally via @tailwindcss/vite; MediaPipe scripts load on-demand -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500;1,700&family=Noto+Serif+SC:wght@400;600;700&family=Cormorant+Garamond:ital@1&display=swap" rel="stylesheet">
+    <script>
+      /* ------------------------------------------------------------------
+       * 触屏环境探测：必须早于 bundle 执行，bundle 读取以下全局变量
+       *   __CT_DPR_CAP     渲染像素比上限（与桌面一致：min(devicePixelRatio, 2)）
+       *   __CT_GL_POWER    GPU 档位（手机 high-performance，桌面 default）
+       *   __CT_FPS_CAP     渲染帧率上限（仅手机端 60fps）
+       *   __CT_HINT        底部操作提示文案（空串时用 bundle 的桌面文案）
+       *   __CT_DELETE_HINT 相册删除提示文案（同上）
+       *   __CT_CAM_Y/Z     竖屏初始机位
+       *   __CT_FRAME_*     相框放大时的距离与倍率
+       * ------------------------------------------------------------------ */
+      (function () {
+        var touch =
+          (window.matchMedia ? window.matchMedia('(pointer: coarse)').matches : false) ||
+          (navigator.maxTouchPoints || 0) > 0;
+
+        window.__CT_DPR_CAP = 2;
+        window.__CT_GL_POWER = touch ? 'high-performance' : 'default';
+        window.__CT_HINT = touch ? '单指旋转 · 双指缩放 · 长按绽放' : '';
+        window.__CT_DELETE_HINT = touch ? '支持 JPG / PNG / WEBP，照片保存在本机浏览器，点右上角图标删除' : '';
+        if (!touch) return;
+
+        var vw = window.innerWidth;
+        var vh = window.innerHeight;
+
+        // 竖屏取景：桌面机位 (0,1.5,22) 按 16:10 调，搬到竖屏会顶标题、底座出画。
+        // 按「越高越远、越高越抬高」线性插值：aspect 1.6 保持原样，2.16 拉远到 30、抬到 4。
+        var aspect = vh / Math.max(1, vw);
+        var t = Math.min(1, Math.max(0, (aspect - 1.6) / 0.56));
+        window.__CT_CAM_Z = Math.round(22 * (1 + 0.364 * t) * 100) / 100;
+        window.__CT_CAM_Y = Math.round((1.5 + 2.5 * t) * 100) / 100;
+
+        // 相框放大：桌面是「距离 5 / 倍率 2.5」，竖屏会把相框撑出画面。
+        // 改为距离 7，并按可见宽度反推倍率，保证整框留约 22% 边距。
+        var FRAME_DIST = 7;
+        var FRAME_W = 1.2; // 相框世界宽度
+        var visibleW = 2 * FRAME_DIST * Math.tan((45 * Math.PI) / 360) * (vw / Math.max(1, vh));
+        window.__CT_FRAME_DIST = FRAME_DIST;
+        window.__CT_FRAME_SCALE = Math.round(Math.min(2.5, Math.max(0.9, (visibleW * 0.78) / FRAME_W)) * 100) / 100;
+
+        // 手机端渲染与桌面完全一致（不降画质），唯一措施是 60fps 上限：
+        // 避免 120Hz 机型把同一帧渲染两遍，省 GPU 与发热，像素不变。
+        window.__CT_FPS_CAP = 60;
+
+        document.documentElement.classList.add('ct-touch');
+      })();
+    </script>
+    <style>
+      html,
+      body {
+        height: 100%;
+      }
+      html {
+        overscroll-behavior: none;
+        -webkit-text-size-adjust: 100%;
+      }
+      body {
+        margin: 0;
+        overflow: hidden;
+        overscroll-behavior: none;
+        background-color: #070b18;
+        font-family: 'Noto Serif SC', 'Playfair Display', serif;
+      }
+      #root {
+        height: 100%;
+      }
+      /*
+       * 隐藏右上角的「圣诞树模式 / 星光漂浮模式」状态卡片。
+       * 该卡片是纯展示（模式仍可在设置面板里切换），去掉后顶栏只剩相机与设置两个按钮。
+       * 选择器用的是它独有的 Tailwind 类组合，已确认整份产物中唯一。
+       */
+      .backdrop-blur-md.border.px-3.py-2.rounded-xl.flex.items-center.gap-4.text-xs {
+        display: none !important;
+      }
+      /*
+       * 「手势控制」摄像头按钮已移入「回忆相册」所在容器：贴在相册按钮正右侧，间距 14px。
+       * 容器是 position:relative，left:100% 正好是相册按钮右边缘。
+       */
+      [data-ct-cam] {
+        position: absolute !important;
+        left: calc(100% + 14px) !important;
+        top: 50% !important;
+        transform: translateY(-50%) !important;
+        margin: 0 !important;
+        z-index: 2;
+      }
+      canvas {
+        touch-action: none;
+      }
+      .font-display {
+        font-family: 'Playfair Display', 'Noto Serif SC', serif;
+      }
+      .custom-scrollbar::-webkit-scrollbar { width: 4px; }
+      .custom-scrollbar::-webkit-scrollbar-track { background: rgba(255,255,255,0.03); }
+      .custom-scrollbar::-webkit-scrollbar-thumb { background: rgba(255,217,138,0.35); border-radius: 2px; }
+      @keyframes shimmer {
+        0%, 100% { opacity: 0.55; }
+        50% { opacity: 1; }
+      }
+      .shimmer { animation: shimmer 3s ease-in-out infinite; }
+    </style>
+    <script type="module" crossorigin src="./assets/index-10397a95.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BeE7YxDE.css">
+    <!-- 手机端适配层：仅在触屏设备上生效，桌面端不受影响 -->
+    <link rel="stylesheet" href="./assets/mobile.css?v=20261225">
+    <script type="module" src="./assets/mobile.js?v=20261225"></script>
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>
